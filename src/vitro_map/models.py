@@ -109,8 +109,8 @@ class AtomicStructure:
         masses = np.asarray([get_atomic_mass(a.element) for a in self.atoms], dtype=np.float64)
         total = float(np.sum(masses))
         if total <= 0.0:
-            return np.mean(coords, axis=0)
-        return np.sum(coords * masses[:, None], axis=0) / total
+            return np.asarray(np.mean(coords, axis=0), dtype=np.float64)
+        return np.asarray(np.sum(coords * masses[:, None], axis=0) / total, dtype=np.float64)
 
     def molecular_weight_da(self) -> float:
         """Return total molecular weight in Daltons."""

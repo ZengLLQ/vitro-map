@@ -23,7 +23,7 @@ from .scattering import soft_spherical_mask
 def _radial_freq_grid_3d(box_size: int, pixel_size_a: float) -> FloatArray:
     freqs = np.fft.fftshift(np.fft.fftfreq(box_size, d=pixel_size_a))
     kz, ky, kx = np.meshgrid(freqs, freqs, freqs, indexing="ij")
-    return np.sqrt(kx * kx + ky * ky + kz * kz)
+    return np.asarray(np.sqrt(kx * kx + ky * ky + kz * kz), dtype=np.float64)
 
 
 def compute_fsc_curve(

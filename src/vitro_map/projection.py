@@ -87,7 +87,7 @@ def matrix_to_quaternion(rot: FloatArray) -> FloatArray:
     else:
         s = math.sqrt(1.0 + m[2, 2] - m[0, 0] - m[1, 1]) * 2.0
         q = np.array([(m[1, 0] - m[0, 1]) / s, (m[0, 2] + m[2, 0]) / s, (m[1, 2] + m[2, 1]) / s, 0.25 * s])
-    return q / max(float(np.linalg.norm(q)), 1e-12)
+    return np.asarray(q / max(float(np.linalg.norm(q)), 1e-12), dtype=np.float64)
 
 
 def geodesic_angular_distance_deg(
