@@ -87,7 +87,7 @@ def detector_mtf(k_mag: FloatArray, nyquist_inv_a: float, mtf_nyquist: float = 0
     """Evaluate a smooth sinc-Gaussian camera Modulation Transfer Function (MTF)."""
     ratio = np.clip(k_mag / max(nyquist_inv_a, 1e-9), 0.0, 2.0)
     mtf = np.sinc(0.5 * ratio) * np.exp(-ratio * ratio * max(0.0, -math.log(max(mtf_nyquist, 0.05)) - 0.1))
-    return np.clip(mtf, 0.01, 1.0)
+    return np.asarray(np.clip(mtf, 0.01, 1.0), dtype=np.float64)
 
 
 def grant_grigorieff_critical_dose(freq_inv_a: FloatArray) -> FloatArray:
@@ -111,7 +111,7 @@ def dose_weight_filters(
     doses = dose_cfg.cumulative_doses()
     raw = np.stack([np.exp(-0.5 * d / n_e) for d in doses], axis=0)
     denom = np.sqrt(np.maximum(np.sum(raw * raw, axis=0), 1e-12))
-    return raw / denom[None, :, :]
+    return np.asarray(raw / denom[None, :, :], dtype=np.float64)
 
 
 def apply_ctf_to_image(
@@ -275,7 +275,7 @@ def estimate_ctf_astigmatic(
     angle_grid = np.linspace(0.0, math.pi, n_angle_steps, endpoint=False)
 
     # First screen isotropic defocus rapidly, then refine astigmatism locally
-    best_iso = df_grid[0]
+    best_iso = float(df_grid[0])
     best_corr = -2.0
     for df in df_grid:
         cand = evaluate_ctf_2d(

@@ -362,7 +362,7 @@ def project_volume_radon(volume: FloatArray, pose: EulerPose, pixel_size_a: floa
     sampled = map_coordinates(
         volume, [oz.ravel(), oy.ravel(), ox.ravel()], order=1, mode="constant", cval=0.0
     )
-    return np.sum(sampled.reshape((n, n, n)), axis=0)
+    return np.asarray(np.sum(sampled.reshape((n, n, n)), axis=0), dtype=np.float64)
 
 
 def batch_extract_slices(

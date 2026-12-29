@@ -288,7 +288,7 @@ def _normalized_cross_correlation(image: FloatArray, template: FloatArray) -> Fl
     win_sum2 = np.fft.ifft2(f_img2 * np.conj(f_msk)).real
     n_pix = float(th * tw)
     var = np.maximum(win_sum2 - (win_sum * win_sum) / n_pix, 1e-10)
-    return num / (np.sqrt(var) * tpl_norm)
+    return np.asarray(num / (np.sqrt(var) * tpl_norm), dtype=np.float64)
 
 
 def _match_picked_coordinates(

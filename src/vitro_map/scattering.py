@@ -228,7 +228,7 @@ def transform_coordinates(
         shifted = (arr - p) @ rot.T + p
     if translation is not None:
         shifted = shifted + np.asarray(translation, dtype=np.float64)
-    return shifted
+    return np.asarray(shifted, dtype=np.float64)
 
 
 def merge_structures(structures: Sequence[AtomicStructure], name: str = "complex") -> AtomicStructure:
